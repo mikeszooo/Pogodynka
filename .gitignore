@@ -1,0 +1,27 @@
+# Pliki konfiguracyjne IDE
+.idea/
+.vscode/
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db
+
+# Logi i cache
+/var/
+/vendor/
+/node_modules/
+/public/bundles/
+/.env.local
+.env.local.php
+.env.*.local
+
+# Pliki zależności i buildy
+/build/
+/coverage/
+/phpunit.xml
+
+# Composer
+/composer.lock
+
+# Cache Symfony
+/.cache/
