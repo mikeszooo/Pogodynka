@@ -68,13 +68,21 @@ class __TwigTemplate_0e1707a57575f4cb17aced7e3fa9b64c extends Template
         // line 10
         yield from $this->unwrap()->yieldBlock('javascripts', $context, $blocks);
         // line 13
-        yield "    </head>
+        yield "        <style>
+            body {
+                background: url(\"https://placehold.co/100x100/FFFFFF/EFEFEF/png?text=53805\");
+            }
+        </style>
+
+    </head>
+
     <body>
         ";
-        // line 15
+        // line 22
         yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
-        // line 16
+        // line 23
         yield "    </body>
+
 </html>
 ";
         
@@ -183,7 +191,7 @@ class __TwigTemplate_0e1707a57575f4cb17aced7e3fa9b64c extends Template
         yield from [];
     }
 
-    // line 15
+    // line 22
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -218,7 +226,7 @@ class __TwigTemplate_0e1707a57575f4cb17aced7e3fa9b64c extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  187 => 15,  164 => 11,  153 => 12,  150 => 11,  137 => 10,  126 => 8,  113 => 7,  90 => 5,  77 => 16,  75 => 15,  71 => 13,  69 => 10,  66 => 9,  64 => 7,  59 => 5,  53 => 1,);
+        return array (  195 => 22,  172 => 11,  161 => 12,  158 => 11,  145 => 10,  134 => 8,  121 => 7,  98 => 5,  84 => 23,  82 => 22,  71 => 13,  69 => 10,  66 => 9,  64 => 7,  59 => 5,  53 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -235,10 +243,18 @@ class __TwigTemplate_0e1707a57575f4cb17aced7e3fa9b64c extends Template
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
+        <style>
+            body {
+                background: url(\"https://placehold.co/100x100/FFFFFF/EFEFEF/png?text=53805\");
+            }
+        </style>
+
     </head>
+
     <body>
         {% block body %}{% endblock %}
     </body>
+
 </html>
 ", "base.html.twig", "D:\\2026\\ai2-labs\\pogodynka\\templates\\base.html.twig");
     }
