@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class WeatherController extends AbstractController
 {
-    #[Route('/weather/{city}', name: 'app_weather_city')]
+    #[Route('/weather/city/{city}', name: 'app_weather_city')]
     public function city(string $city, LocationRepository $locationRepository, WeatherMeasurementRepository $repository): Response
     {
 

@@ -225,6 +225,7 @@
     <parameter key="env(VAR_DUMPER_SERVER)">127.0.0.1:9912</parameter>
     <parameter key="twig.form.resources" type="collection">
       <parameter>form_div_layout.html.twig</parameter>
+      <parameter>bootstrap_5_layout.html.twig</parameter>
     </parameter>
     <parameter key="twig.default_path">D:\2026\ai2-labs\pogodynka/templates</parameter>
     <parameter key="web_profiler.debug_toolbar.intercept_redirects">false</parameter>
@@ -360,11 +361,25 @@
       <tag name="controller.service_arguments"/>
       <tag name="routing.route_loader"/>
     </service>
+    <service id="App\Controller\LocationController" class="App\Controller\LocationController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="container.service_subscriber"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.ZyP9f7K.App\Controller\LocationController"/>
+      </call>
+    </service>
     <service id="App\Controller\WeatherController" class="App\Controller\WeatherController" public="true" autowire="true" autoconfigure="true">
       <tag name="controller.service_arguments"/>
       <tag name="container.service_subscriber"/>
       <call method="setContainer">
         <argument type="service" id=".service_locator.ZyP9f7K.App\Controller\WeatherController"/>
+      </call>
+    </service>
+    <service id="App\Controller\WeatherMeasurementController" class="App\Controller\WeatherMeasurementController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="container.service_subscriber"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.ZyP9f7K.App\Controller\WeatherMeasurementController"/>
       </call>
     </service>
     <service id="App\Entity\Location" class="App\Entity\Location" autowire="true" autoconfigure="true">
@@ -382,6 +397,12 @@
     <service id="App\Entity\WeatherStation" class="App\Entity\WeatherStation" autowire="true" autoconfigure="true">
       <tag name="container.excluded" source="because it's a Doctrine entity"/>
       <tag name="container.excluded" source="with #[Doctrine\ORM\Mapping\Entity] attribute"/>
+    </service>
+    <service id="App\Form\LocationType" class="App\Form\LocationType" autowire="true" autoconfigure="true">
+      <tag name="form.type" csrf_token_id="%.form.type_extension.csrf.token_id%"/>
+    </service>
+    <service id="App\Form\WeatherMeasurementType" class="App\Form\WeatherMeasurementType" autowire="true" autoconfigure="true">
+      <tag name="form.type" csrf_token_id="%.form.type_extension.csrf.token_id%"/>
     </service>
     <service id="App\Repository\LocationRepository" class="App\Repository\LocationRepository" autowire="true" autoconfigure="true">
       <tag name="doctrine.repository_service"/>
@@ -427,7 +448,7 @@
     </service>
     <service id="argument_resolver.service" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">
       <tag priority="-50" name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">controller.argument_value_resolver</tag>
-      <argument type="service" id=".service_locator.AGvXlZk"/>
+      <argument type="service" id=".service_locator.mdrNLyz"/>
     </service>
     <service id="argument_resolver.default" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">
       <tag priority="-100" name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">controller.argument_value_resolver</tag>
@@ -1379,9 +1400,12 @@
       <argument type="service" id="form.registry"/>
       <argument type="collection">
         <argument>Symfony\Component\Form\Extension\Core\Type</argument>
+        <argument>App\Form</argument>
         <argument>Symfony\Bridge\Doctrine\Form\Type</argument>
       </argument>
       <argument type="collection">
+        <argument>App\Form\LocationType</argument>
+        <argument>App\Form\WeatherMeasurementType</argument>
         <argument>Symfony\Component\Form\Extension\Core\Type\FormType</argument>
         <argument>Symfony\Component\Form\Extension\Core\Type\ChoiceType</argument>
         <argument>Symfony\Component\Form\Extension\Core\Type\FileType</argument>
@@ -3448,7 +3472,7 @@
     </service>
     <service id="argument_resolver.not_tagged_controller" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\NotTaggedControllerValueResolver">
       <tag name="controller.argument_value_resolver" priority="-200"/>
-      <argument type="service" id=".service_locator.AGvXlZk"/>
+      <argument type="service" id=".service_locator.mdrNLyz"/>
     </service>
     <service id="debug.log_processor" class="Symfony\Bridge\Monolog\Processor\DebugProcessor">
       <tag name="kernel.reset" method="reset"/>
@@ -4040,7 +4064,7 @@
       <argument type="service" id="form.registry"/>
     </service>
     <service id="form.extension" class="Symfony\Component\Form\Extension\DependencyInjection\DependencyInjectionExtension">
-      <argument type="service" id=".service_locator.9QYCuGc"/>
+      <argument type="service" id=".service_locator.7Aq2p6C"/>
       <argument type="collection">
         <argument key="Symfony\Component\Form\Extension\Core\Type\FormType" type="iterator">
           <argument type="service" id="form.type_extension.form.transformation_failure_handling"/>
@@ -4137,7 +4161,10 @@
       <argument>validators</argument>
       <argument type="service" id="form.server_params"/>
       <argument>%form.type_extension.csrf.field_attr%</argument>
-      <argument>submit</argument>
+      <argument type="collection">
+        <argument key="App\Form\LocationType">submit</argument>
+        <argument key="App\Form\WeatherMeasurementType">submit</argument>
+      </argument>
     </service>
     <service id="validator.builder" class="Symfony\Component\Validator\ValidatorBuilder">
       <call method="setConstraintValidatorFactory">
@@ -4155,6 +4182,11 @@
       <call method="addXmlMappings">
         <argument type="collection">
           <argument>D:\2026\ai2-labs\pogodynka\vendor\symfony\form/Resources/config/validation.xml</argument>
+        </argument>
+      </call>
+      <call method="addYamlMappings">
+        <argument type="collection">
+          <argument>D:\2026\ai2-labs\pogodynka\config\validator\validation.yaml</argument>
         </argument>
       </call>
       <call method="enableAttributeMapping"/>
@@ -7463,10 +7495,18 @@
       <argument type="service" id="maker.file_manager"/>
       <argument type="service" id="maker.generator"/>
     </service>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\LocationController" class="App\Controller\LocationController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\LocationController" class="App\Controller\LocationController" autowire="true" abstract="true"/>
+    <service id=".instanceof.App\Controller\LocationController.0.App\Controller\LocationController" class="App\Controller\LocationController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\LocationController" class="App\Controller\LocationController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\WeatherController" class="App\Controller\WeatherController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\WeatherController" class="App\Controller\WeatherController" autowire="true" abstract="true"/>
     <service id=".instanceof.App\Controller\WeatherController.0.App\Controller\WeatherController" class="App\Controller\WeatherController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\WeatherController" class="App\Controller\WeatherController" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\WeatherMeasurementController" class="App\Controller\WeatherMeasurementController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\WeatherMeasurementController" class="App\Controller\WeatherMeasurementController" autowire="true" abstract="true"/>
+    <service id=".instanceof.App\Controller\WeatherMeasurementController.0.App\Controller\WeatherMeasurementController" class="App\Controller\WeatherMeasurementController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\WeatherMeasurementController" class="App\Controller\WeatherMeasurementController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.App\Entity\Location.0.App\Entity\Location" class="App\Entity\Location" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Entity\Location" class="App\Entity\Location" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.App\Entity\User.0.App\Entity\User" class="App\Entity\User" autowire="true" abstract="true"/>
@@ -7475,6 +7515,10 @@
     <service id=".abstract.instanceof.App\Entity\WeatherMeasurement" class="App\Entity\WeatherMeasurement" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.App\Entity\WeatherStation.0.App\Entity\WeatherStation" class="App\Entity\WeatherStation" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Entity\WeatherStation" class="App\Entity\WeatherStation" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\LocationType" class="App\Form\LocationType" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Form\LocationType" class="App\Form\LocationType" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\WeatherMeasurementType" class="App\Form\WeatherMeasurementType" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Form\WeatherMeasurementType" class="App\Form\WeatherMeasurementType" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\LocationRepository" class="App\Repository\LocationRepository" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Repository\LocationRepository" class="App\Repository\LocationRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\UserRepository" class="App\Repository\UserRepository" autowire="true" abstract="true"/>
@@ -8001,6 +8045,61 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.zHyJIs5" method="withContext"/>
     </service>
+    <service id=".service_locator.ZAPCcRe" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="locationRepository" type="service_closure" id="App\Repository\LocationRepository"/>
+      </argument>
+    </service>
+    <service id=".service_locator.ZAPCcRe.App\Controller\LocationController::index()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\LocationController::index()"/>
+      <argument>App\Controller\LocationController::index()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.ZAPCcRe" method="withContext"/>
+    </service>
+    <service id=".service_locator.egipcEH" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+      </argument>
+    </service>
+    <service id=".service_locator.egipcEH.App\Controller\LocationController::new()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\LocationController::new()"/>
+      <argument>App\Controller\LocationController::new()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.egipcEH" method="withContext"/>
+    </service>
+    <service id=".service_locator.6s8DIr." class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="location" type="service_closure" id=".errored..service_locator.6s8DIr..App\Entity\Location"/>
+      </argument>
+    </service>
+    <service id=".service_locator.6s8DIr..App\Controller\LocationController::show()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\LocationController::show()"/>
+      <argument>App\Controller\LocationController::show()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.6s8DIr." method="withContext"/>
+    </service>
+    <service id=".service_locator.RjUlpY9" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="location" type="service_closure" id=".errored..service_locator.RjUlpY9.App\Entity\Location"/>
+        <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+      </argument>
+    </service>
+    <service id=".service_locator.RjUlpY9.App\Controller\LocationController::edit()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\LocationController::edit()"/>
+      <argument>App\Controller\LocationController::edit()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.RjUlpY9" method="withContext"/>
+    </service>
+    <service id=".service_locator.RjUlpY9.App\Controller\LocationController::delete()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\LocationController::delete()"/>
+      <argument>App\Controller\LocationController::delete()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.RjUlpY9" method="withContext"/>
+    </service>
     <service id=".service_locator.4N9amoU" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
@@ -8014,17 +8113,86 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.4N9amoU" method="withContext"/>
     </service>
-    <service id=".service_locator.AGvXlZk" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.Y3RHsMx" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="weatherMeasurementRepository" type="service_closure" id="App\Repository\WeatherMeasurementRepository"/>
+      </argument>
+    </service>
+    <service id=".service_locator.Y3RHsMx.App\Controller\WeatherMeasurementController::index()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\WeatherMeasurementController::index()"/>
+      <argument>App\Controller\WeatherMeasurementController::index()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.Y3RHsMx" method="withContext"/>
+    </service>
+    <service id=".service_locator.egipcEH.App\Controller\WeatherMeasurementController::new()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\WeatherMeasurementController::new()"/>
+      <argument>App\Controller\WeatherMeasurementController::new()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.egipcEH" method="withContext"/>
+    </service>
+    <service id=".service_locator.BLQX3kY" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="weatherMeasurement" type="service_closure" id=".errored..service_locator.BLQX3kY.App\Entity\WeatherMeasurement"/>
+      </argument>
+    </service>
+    <service id=".service_locator.BLQX3kY.App\Controller\WeatherMeasurementController::show()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\WeatherMeasurementController::show()"/>
+      <argument>App\Controller\WeatherMeasurementController::show()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.BLQX3kY" method="withContext"/>
+    </service>
+    <service id=".service_locator.lAIfx29" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="weatherMeasurement" type="service_closure" id=".errored..service_locator.lAIfx29.App\Entity\WeatherMeasurement"/>
+        <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+      </argument>
+    </service>
+    <service id=".service_locator.lAIfx29.App\Controller\WeatherMeasurementController::edit()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\WeatherMeasurementController::edit()"/>
+      <argument>App\Controller\WeatherMeasurementController::edit()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.lAIfx29" method="withContext"/>
+    </service>
+    <service id=".service_locator.lAIfx29.App\Controller\WeatherMeasurementController::delete()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\WeatherMeasurementController::delete()"/>
+      <argument>App\Controller\WeatherMeasurementController::delete()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.lAIfx29" method="withContext"/>
+    </service>
+    <service id=".service_locator.mdrNLyz" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.zHyJIs5.kernel::registerContainerConfiguration()"/>
         <argument key="App\Kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.zHyJIs5.kernel::registerContainerConfiguration()"/>
         <argument key="kernel::loadRoutes" type="service_closure" id=".service_locator.zHyJIs5.kernel::loadRoutes()"/>
         <argument key="App\Kernel::loadRoutes" type="service_closure" id=".service_locator.zHyJIs5.kernel::loadRoutes()"/>
+        <argument key="App\Controller\LocationController::index" type="service_closure" id=".service_locator.ZAPCcRe.App\Controller\LocationController::index()"/>
+        <argument key="App\Controller\LocationController::new" type="service_closure" id=".service_locator.egipcEH.App\Controller\LocationController::new()"/>
+        <argument key="App\Controller\LocationController::show" type="service_closure" id=".service_locator.6s8DIr..App\Controller\LocationController::show()"/>
+        <argument key="App\Controller\LocationController::edit" type="service_closure" id=".service_locator.RjUlpY9.App\Controller\LocationController::edit()"/>
+        <argument key="App\Controller\LocationController::delete" type="service_closure" id=".service_locator.RjUlpY9.App\Controller\LocationController::delete()"/>
         <argument key="App\Controller\WeatherController::city" type="service_closure" id=".service_locator.4N9amoU.App\Controller\WeatherController::city()"/>
+        <argument key="App\Controller\WeatherMeasurementController::index" type="service_closure" id=".service_locator.Y3RHsMx.App\Controller\WeatherMeasurementController::index()"/>
+        <argument key="App\Controller\WeatherMeasurementController::new" type="service_closure" id=".service_locator.egipcEH.App\Controller\WeatherMeasurementController::new()"/>
+        <argument key="App\Controller\WeatherMeasurementController::show" type="service_closure" id=".service_locator.BLQX3kY.App\Controller\WeatherMeasurementController::show()"/>
+        <argument key="App\Controller\WeatherMeasurementController::edit" type="service_closure" id=".service_locator.lAIfx29.App\Controller\WeatherMeasurementController::edit()"/>
+        <argument key="App\Controller\WeatherMeasurementController::delete" type="service_closure" id=".service_locator.lAIfx29.App\Controller\WeatherMeasurementController::delete()"/>
         <argument key="kernel:registerContainerConfiguration" type="service_closure" id=".service_locator.zHyJIs5.kernel::registerContainerConfiguration()"/>
         <argument key="kernel:loadRoutes" type="service_closure" id=".service_locator.zHyJIs5.kernel::loadRoutes()"/>
+        <argument key="App\Controller\LocationController:index" type="service_closure" id=".service_locator.ZAPCcRe.App\Controller\LocationController::index()"/>
+        <argument key="App\Controller\LocationController:new" type="service_closure" id=".service_locator.egipcEH.App\Controller\LocationController::new()"/>
+        <argument key="App\Controller\LocationController:show" type="service_closure" id=".service_locator.6s8DIr..App\Controller\LocationController::show()"/>
+        <argument key="App\Controller\LocationController:edit" type="service_closure" id=".service_locator.RjUlpY9.App\Controller\LocationController::edit()"/>
+        <argument key="App\Controller\LocationController:delete" type="service_closure" id=".service_locator.RjUlpY9.App\Controller\LocationController::delete()"/>
         <argument key="App\Controller\WeatherController:city" type="service_closure" id=".service_locator.4N9amoU.App\Controller\WeatherController::city()"/>
+        <argument key="App\Controller\WeatherMeasurementController:index" type="service_closure" id=".service_locator.Y3RHsMx.App\Controller\WeatherMeasurementController::index()"/>
+        <argument key="App\Controller\WeatherMeasurementController:new" type="service_closure" id=".service_locator.egipcEH.App\Controller\WeatherMeasurementController::new()"/>
+        <argument key="App\Controller\WeatherMeasurementController:show" type="service_closure" id=".service_locator.BLQX3kY.App\Controller\WeatherMeasurementController::show()"/>
+        <argument key="App\Controller\WeatherMeasurementController:edit" type="service_closure" id=".service_locator.lAIfx29.App\Controller\WeatherMeasurementController::edit()"/>
+        <argument key="App\Controller\WeatherMeasurementController:delete" type="service_closure" id=".service_locator.lAIfx29.App\Controller\WeatherMeasurementController::delete()"/>
       </argument>
     </service>
     <service id=".service_locator.HxALDTI" class="Symfony\Component\DependencyInjection\ServiceLocator">
@@ -8210,9 +8378,11 @@
       <argument type="service" id="argument_resolver.query_parameter_value_resolver"/>
       <argument type="service" id="debug.stopwatch"/>
     </service>
-    <service id=".service_locator.9QYCuGc" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.7Aq2p6C" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
+        <argument key="App\Form\LocationType" type="service_closure" id="App\Form\LocationType"/>
+        <argument key="App\Form\WeatherMeasurementType" type="service_closure" id="App\Form\WeatherMeasurementType"/>
         <argument key="Symfony\Component\Form\Extension\Core\Type\FormType" type="service_closure" id="form.type.form"/>
         <argument key="Symfony\Component\Form\Extension\Core\Type\ChoiceType" type="service_closure" id="form.type.choice"/>
         <argument key="Symfony\Component\Form\Extension\Core\Type\FileType" type="service_closure" id="form.type.file"/>
@@ -8610,9 +8780,21 @@
         <argument key="web_link.http_header_serializer" type="service_closure" id="web_link.http_header_serializer" on-invalid="ignore"/>
       </argument>
     </service>
+    <service id=".service_locator.ZyP9f7K.App\Controller\LocationController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\LocationController"/>
+      <argument>App\Controller\LocationController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.ZyP9f7K" method="withContext"/>
+    </service>
     <service id=".service_locator.ZyP9f7K.App\Controller\WeatherController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\WeatherController"/>
       <argument>App\Controller\WeatherController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.ZyP9f7K" method="withContext"/>
+    </service>
+    <service id=".service_locator.ZyP9f7K.App\Controller\WeatherMeasurementController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\WeatherMeasurementController"/>
+      <argument>App\Controller\WeatherMeasurementController</argument>
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.ZyP9f7K" method="withContext"/>
     </service>
@@ -8808,7 +8990,9 @@
       <call method="allowControllers">
         <argument type="collection">
           <argument>App\Kernel</argument>
+          <argument>App\Controller\LocationController</argument>
           <argument>App\Controller\WeatherController</argument>
+          <argument>App\Controller\WeatherMeasurementController</argument>
           <argument>Doctrine\Bundle\DoctrineBundle\Controller\ProfilerController</argument>
         </argument>
       </call>
@@ -9039,6 +9223,18 @@
     </service>
     <service id=".errored..service_locator.zHyJIs5.Symfony\Component\Config\Loader\LoaderInterface" class="Symfony\Component\Config\Loader\LoaderInterface">
       <tag name="container.error" message="Cannot autowire service &quot;.service_locator.zHyJIs5&quot;: it needs an instance of &quot;Symfony\Component\Config\Loader\LoaderInterface&quot; but this type has been excluded from autowiring."/>
+    </service>
+    <service id=".errored..service_locator.6s8DIr..App\Entity\Location" class="App\Entity\Location">
+      <tag name="container.error" message="Cannot autowire service &quot;.service_locator.6s8DIr.&quot;: it needs an instance of &quot;App\Entity\Location&quot; but this type has been excluded because it's a Doctrine entity."/>
+    </service>
+    <service id=".errored..service_locator.RjUlpY9.App\Entity\Location" class="App\Entity\Location">
+      <tag name="container.error" message="Cannot autowire service &quot;.service_locator.RjUlpY9&quot;: it needs an instance of &quot;App\Entity\Location&quot; but this type has been excluded because it's a Doctrine entity."/>
+    </service>
+    <service id=".errored..service_locator.BLQX3kY.App\Entity\WeatherMeasurement" class="App\Entity\WeatherMeasurement">
+      <tag name="container.error" message="Cannot autowire service &quot;.service_locator.BLQX3kY&quot;: it needs an instance of &quot;App\Entity\WeatherMeasurement&quot; but this type has been excluded because it's a Doctrine entity."/>
+    </service>
+    <service id=".errored..service_locator.lAIfx29.App\Entity\WeatherMeasurement" class="App\Entity\WeatherMeasurement">
+      <tag name="container.error" message="Cannot autowire service &quot;.service_locator.lAIfx29&quot;: it needs an instance of &quot;App\Entity\WeatherMeasurement&quot; but this type has been excluded because it's a Doctrine entity."/>
     </service>
     <service id=".console.command.about.lazy" class="Symfony\Component\Console\Command\LazyCommand">
       <argument>about</argument>
@@ -10244,7 +10440,7 @@
     <service id="Psr\Log\LoggerInterface" alias="monolog.logger"/>
     <service id="container.env_var_processors_locator" alias=".service_locator.pRu6x_4" public="true"/>
     <service id="twig.loader.filesystem" alias="twig.loader.native_filesystem"/>
-    <service id="argument_resolver.controller_locator" alias=".service_locator.AGvXlZk"/>
+    <service id="argument_resolver.controller_locator" alias=".service_locator.mdrNLyz"/>
     <service id="doctrine.id_generator_locator" alias=".service_locator.BxSdgVt"/>
     <service id="twig.loader" alias="twig.loader.native_filesystem"/>
     <service id="Psr\Log\LoggerInterface $requestLogger" alias="monolog.logger.request"/>
@@ -10288,7 +10484,14 @@
     <service id="messenger.bus.default" alias="debug.traced.messenger.bus.default"/>
     <service id="doctrine.orm.default_metadata_driver" alias=".doctrine.orm.default_metadata_driver"/>
     <service id=".service_locator.n_ENPtW" alias=".service_locator.zHyJIs5"/>
+    <service id=".service_locator.VBwV_xg" alias=".service_locator.ZAPCcRe"/>
+    <service id=".service_locator.5Vd5JYV" alias=".service_locator.egipcEH"/>
+    <service id=".service_locator.LllkMPo" alias=".service_locator.6s8DIr."/>
+    <service id=".service_locator.ncB1kvm" alias=".service_locator.RjUlpY9"/>
     <service id=".service_locator.SpLOVSb" alias=".service_locator.4N9amoU"/>
+    <service id=".service_locator.ri6CX2Y" alias=".service_locator.Y3RHsMx"/>
+    <service id=".service_locator.iREpNKv" alias=".service_locator.BLQX3kY"/>
+    <service id=".service_locator.AF12fRF" alias=".service_locator.lAIfx29"/>
     <service id=".service_locator.9nvaCmp" alias=".service_locator.ZyP9f7K"/>
   </services>
 </container>

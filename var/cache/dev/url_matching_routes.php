@@ -15,6 +15,10 @@ return [
         '/_profiler/phpinfo' => [[['_route' => '_profiler_phpinfo', '_controller' => 'web_profiler.controller.profiler::phpinfoAction'], null, null, null, false, false, null]],
         '/_profiler/xdebug' => [[['_route' => '_profiler_xdebug', '_controller' => 'web_profiler.controller.profiler::xdebugAction'], null, null, null, false, false, null]],
         '/_profiler/open' => [[['_route' => '_profiler_open_file', '_controller' => 'web_profiler.controller.profiler::openAction'], null, null, null, false, false, null]],
+        '/location' => [[['_route' => 'app_location_index', '_controller' => 'App\\Controller\\LocationController::index'], null, ['GET' => 0], null, false, false, null]],
+        '/location/new' => [[['_route' => 'app_location_new', '_controller' => 'App\\Controller\\LocationController::new'], null, ['GET' => 0, 'POST' => 1], null, false, false, null]],
+        '/weather/measurement' => [[['_route' => 'app_weather_measurement_index', '_controller' => 'App\\Controller\\WeatherMeasurementController::index'], null, ['GET' => 0], null, false, false, null]],
+        '/weather/measurement/new' => [[['_route' => 'app_weather_measurement_new', '_controller' => 'App\\Controller\\WeatherMeasurementController::new'], null, ['GET' => 0, 'POST' => 1], null, false, false, null]],
     ],
     [ // $regexpList
         0 => '{^(?'
@@ -36,7 +40,19 @@ return [
                         .')'
                     .')'
                 .')'
-                .'|/weather/([^/]++)(*:219)'
+                .'|/location/([^/]++)(?'
+                    .'|(*:223)'
+                    .'|/edit(*:236)'
+                    .'|(*:244)'
+                .')'
+                .'|/weather/(?'
+                    .'|city/([^/]++)(*:278)'
+                    .'|measurement/([^/]++)(?'
+                        .'|(*:309)'
+                        .'|/edit(*:322)'
+                        .'|(*:330)'
+                    .')'
+                .')'
             .')/?$}sDu',
     ],
     [ // $dynamicRoutes
@@ -48,8 +64,14 @@ return [
         168 => [[['_route' => '_profiler_exception', '_controller' => 'web_profiler.controller.exception_panel::body'], ['token'], null, null, false, false, null]],
         181 => [[['_route' => '_profiler_exception_css', '_controller' => 'web_profiler.controller.exception_panel::stylesheet'], ['token'], null, null, false, false, null]],
         191 => [[['_route' => '_profiler', '_controller' => 'web_profiler.controller.profiler::panelAction'], ['token'], null, null, false, true, null]],
-        219 => [
-            [['_route' => 'app_weather_city', '_controller' => 'App\\Controller\\WeatherController::city'], ['city'], null, null, false, true, null],
+        223 => [[['_route' => 'app_location_show', '_controller' => 'App\\Controller\\LocationController::show'], ['id'], ['GET' => 0], null, false, true, null]],
+        236 => [[['_route' => 'app_location_edit', '_controller' => 'App\\Controller\\LocationController::edit'], ['id'], ['GET' => 0, 'POST' => 1], null, false, false, null]],
+        244 => [[['_route' => 'app_location_delete', '_controller' => 'App\\Controller\\LocationController::delete'], ['id'], ['POST' => 0], null, false, true, null]],
+        278 => [[['_route' => 'app_weather_city', '_controller' => 'App\\Controller\\WeatherController::city'], ['city'], null, null, false, true, null]],
+        309 => [[['_route' => 'app_weather_measurement_show', '_controller' => 'App\\Controller\\WeatherMeasurementController::show'], ['id'], ['GET' => 0], null, false, true, null]],
+        322 => [[['_route' => 'app_weather_measurement_edit', '_controller' => 'App\\Controller\\WeatherMeasurementController::edit'], ['id'], ['GET' => 0, 'POST' => 1], null, false, false, null]],
+        330 => [
+            [['_route' => 'app_weather_measurement_delete', '_controller' => 'App\\Controller\\WeatherMeasurementController::delete'], ['id'], ['POST' => 0], null, false, true, null],
             [null, null, null, null, false, false, 0],
         ],
     ],
