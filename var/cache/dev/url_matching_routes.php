@@ -17,8 +17,10 @@ return [
         '/_profiler/open' => [[['_route' => '_profiler_open_file', '_controller' => 'web_profiler.controller.profiler::openAction'], null, null, null, false, false, null]],
         '/location' => [[['_route' => 'app_location_index', '_controller' => 'App\\Controller\\LocationController::index'], null, ['GET' => 0], null, false, false, null]],
         '/location/new' => [[['_route' => 'app_location_new', '_controller' => 'App\\Controller\\LocationController::new'], null, ['GET' => 0, 'POST' => 1], null, false, false, null]],
+        '/login' => [[['_route' => 'app_login', '_controller' => 'App\\Controller\\LoginController::index'], null, null, null, false, false, null]],
         '/weather/measurement' => [[['_route' => 'app_weather_measurement_index', '_controller' => 'App\\Controller\\WeatherMeasurementController::index'], null, ['GET' => 0], null, false, false, null]],
         '/weather/measurement/new' => [[['_route' => 'app_weather_measurement_new', '_controller' => 'App\\Controller\\WeatherMeasurementController::new'], null, ['GET' => 0, 'POST' => 1], null, false, false, null]],
+        '/logout' => [[['_route' => 'app_logout'], null, ['GET' => 0], null, false, false, null]],
     ],
     [ // $regexpList
         0 => '{^(?'

@@ -101,14 +101,14 @@ class __TwigTemplate_f7bb04d037de93561c9245a15a48e512 extends Template
 
     <table class=\"table\">
         <thead>
-            <tr>
-                <th>Id</th>
-                <th>City</th>
-                <th>Country</th>
-                <th>Latitude</th>
-                <th>Longitude</th>
-                <th>actions</th>
-            </tr>
+        <tr>
+            <th>Id</th>
+            <th>City</th>
+            <th>Country</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+            <th>actions</th>
+        </tr>
         </thead>
         <tbody>
         ";
@@ -140,22 +140,35 @@ class __TwigTemplate_f7bb04d037de93561c9245a15a48e512 extends Template
             yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["location"], "longitude", [], "any", false, false, false, 26), "html", null, true);
             yield "</td>
                 <td>
-                    <a href=\"";
+                    ";
             // line 28
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_location_show", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["location"], "id", [], "any", false, false, false, 28)]), "html", null, true);
-            yield "\">show</a>
-                    <a href=\"";
-            // line 29
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_location_edit", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["location"], "id", [], "any", false, false, false, 29)]), "html", null, true);
-            yield "\">edit</a>
-                </td>
+            if ((($tmp = $this->extensions['Symfony\Bridge\Twig\Extension\SecurityExtension']->isGranted("ROLE_LOCATION_SHOW")) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                // line 29
+                yield "                        <a href=\"";
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_location_show", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["location"], "id", [], "any", false, false, false, 29)]), "html", null, true);
+                yield "\">show</a>
+                    ";
+            }
+            // line 31
+            yield "
+                    ";
+            // line 32
+            if ((($tmp = $this->extensions['Symfony\Bridge\Twig\Extension\SecurityExtension']->isGranted("ROLE_LOCATION_EDIT")) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                // line 33
+                yield "                        <a href=\"";
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_location_edit", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["location"], "id", [], "any", false, false, false, 33)]), "html", null, true);
+                yield "\">edit</a>
+                    ";
+            }
+            // line 35
+            yield "                </td>
             </tr>
         ";
             $context['_iterated'] = true;
         }
-        // line 32
+        // line 37
         if (!$context['_iterated']) {
-            // line 33
+            // line 38
             yield "            <tr>
                 <td colspan=\"6\">no records found</td>
             </tr>
@@ -164,15 +177,19 @@ class __TwigTemplate_f7bb04d037de93561c9245a15a48e512 extends Template
         $_parent = $context['_parent'];
         unset($context['_seq'], $context['_key'], $context['location'], $context['_parent'], $context['_iterated']);
         $context = array_intersect_key($context, $_parent) + $_parent;
-        // line 37
+        // line 42
         yield "        </tbody>
     </table>
 
-    <a href=\"";
-        // line 40
-        yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_location_new");
-        yield "\">Create new</a>
-";
+    ";
+        // line 45
+        if ((($tmp = $this->extensions['Symfony\Bridge\Twig\Extension\SecurityExtension']->isGranted("ROLE_LOCATION_NEW")) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+            // line 46
+            yield "        <a href=\"";
+            yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_location_new");
+            yield "\">Create new</a>
+    ";
+        }
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
@@ -203,7 +220,7 @@ class __TwigTemplate_f7bb04d037de93561c9245a15a48e512 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  173 => 40,  168 => 37,  159 => 33,  157 => 32,  149 => 29,  145 => 28,  140 => 26,  136 => 25,  132 => 24,  128 => 23,  124 => 22,  121 => 21,  116 => 20,  100 => 6,  87 => 5,  64 => 3,  41 => 1,);
+        return array (  188 => 46,  186 => 45,  181 => 42,  172 => 38,  170 => 37,  164 => 35,  158 => 33,  156 => 32,  153 => 31,  147 => 29,  145 => 28,  140 => 26,  136 => 25,  132 => 24,  128 => 23,  124 => 22,  121 => 21,  116 => 20,  100 => 6,  87 => 5,  64 => 3,  41 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -217,14 +234,14 @@ class __TwigTemplate_f7bb04d037de93561c9245a15a48e512 extends Template
 
     <table class=\"table\">
         <thead>
-            <tr>
-                <th>Id</th>
-                <th>City</th>
-                <th>Country</th>
-                <th>Latitude</th>
-                <th>Longitude</th>
-                <th>actions</th>
-            </tr>
+        <tr>
+            <th>Id</th>
+            <th>City</th>
+            <th>Country</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+            <th>actions</th>
+        </tr>
         </thead>
         <tbody>
         {% for location in locations %}
@@ -235,8 +252,13 @@ class __TwigTemplate_f7bb04d037de93561c9245a15a48e512 extends Template
                 <td>{{ location.latitude }}</td>
                 <td>{{ location.longitude }}</td>
                 <td>
-                    <a href=\"{{ path('app_location_show', {'id': location.id}) }}\">show</a>
-                    <a href=\"{{ path('app_location_edit', {'id': location.id}) }}\">edit</a>
+                    {% if is_granted('ROLE_LOCATION_SHOW') %}
+                        <a href=\"{{ path('app_location_show', {'id': location.id}) }}\">show</a>
+                    {% endif %}
+
+                    {% if is_granted('ROLE_LOCATION_EDIT') %}
+                        <a href=\"{{ path('app_location_edit', {'id': location.id}) }}\">edit</a>
+                    {% endif %}
                 </td>
             </tr>
         {% else %}
@@ -247,7 +269,9 @@ class __TwigTemplate_f7bb04d037de93561c9245a15a48e512 extends Template
         </tbody>
     </table>
 
-    <a href=\"{{ path('app_location_new') }}\">Create new</a>
+    {% if is_granted('ROLE_LOCATION_NEW') %}
+        <a href=\"{{ path('app_location_new') }}\">Create new</a>
+    {% endif %}
 {% endblock %}
 ", "location/index.html.twig", "D:\\2026\\ai2-labs\\pogodynka\\templates\\location\\index.html.twig");
     }

@@ -101,14 +101,14 @@ class __TwigTemplate_42654bc4f5955c6ec13c7a700a867835 extends Template
 
     <table class=\"table\">
         <thead>
-            <tr>
-                <th>Id</th>
-                <th>Temperature</th>
-                <th>Pressure</th>
-                <th>Humidity</th>
-                <th>Timestamp</th>
-                <th>actions</th>
-            </tr>
+        <tr>
+            <th>Id</th>
+            <th>Temperature</th>
+            <th>Pressure</th>
+            <th>Humidity</th>
+            <th>Timestamp</th>
+            <th>actions</th>
+        </tr>
         </thead>
         <tbody>
         ";
@@ -140,22 +140,33 @@ class __TwigTemplate_42654bc4f5955c6ec13c7a700a867835 extends Template
             yield (((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["weather_measurement"], "timestamp", [], "any", false, false, false, 26)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ($this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Twig\Extension\CoreExtension']->formatDate(CoreExtension::getAttribute($this->env, $this->source, $context["weather_measurement"], "timestamp", [], "any", false, false, false, 26), "Y-m-d H:i:s"), "html", null, true)) : (""));
             yield "</td>
                 <td>
-                    <a href=\"";
+                    ";
             // line 28
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_weather_measurement_show", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["weather_measurement"], "id", [], "any", false, false, false, 28)]), "html", null, true);
-            yield "\">show</a>
-                    <a href=\"";
-            // line 29
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_weather_measurement_edit", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["weather_measurement"], "id", [], "any", false, false, false, 29)]), "html", null, true);
-            yield "\">edit</a>
-                </td>
+            if ((($tmp = $this->extensions['Symfony\Bridge\Twig\Extension\SecurityExtension']->isGranted("ROLE_MEASUREMENT_SHOW")) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                // line 29
+                yield "                        <a href=\"";
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_weather_measurement_show", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["weather_measurement"], "id", [], "any", false, false, false, 29)]), "html", null, true);
+                yield "\">show</a>
+                    ";
+            }
+            // line 31
+            yield "                    ";
+            if ((($tmp = $this->extensions['Symfony\Bridge\Twig\Extension\SecurityExtension']->isGranted("ROLE_MEASUREMENT_EDIT")) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                // line 32
+                yield "                        <a href=\"";
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_weather_measurement_edit", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["weather_measurement"], "id", [], "any", false, false, false, 32)]), "html", null, true);
+                yield "\">edit</a>
+                    ";
+            }
+            // line 34
+            yield "                </td>
             </tr>
         ";
             $context['_iterated'] = true;
         }
-        // line 32
+        // line 36
         if (!$context['_iterated']) {
-            // line 33
+            // line 37
             yield "            <tr>
                 <td colspan=\"6\">no records found</td>
             </tr>
@@ -164,15 +175,19 @@ class __TwigTemplate_42654bc4f5955c6ec13c7a700a867835 extends Template
         $_parent = $context['_parent'];
         unset($context['_seq'], $context['_key'], $context['weather_measurement'], $context['_parent'], $context['_iterated']);
         $context = array_intersect_key($context, $_parent) + $_parent;
-        // line 37
+        // line 41
         yield "        </tbody>
     </table>
 
-    <a href=\"";
-        // line 40
-        yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_weather_measurement_new");
-        yield "\">Create new</a>
-";
+    ";
+        // line 44
+        if ((($tmp = $this->extensions['Symfony\Bridge\Twig\Extension\SecurityExtension']->isGranted("ROLE_MEASUREMENT_NEW")) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+            // line 45
+            yield "        <a href=\"";
+            yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_weather_measurement_new");
+            yield "\">Create new</a>
+    ";
+        }
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
@@ -203,7 +218,7 @@ class __TwigTemplate_42654bc4f5955c6ec13c7a700a867835 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  173 => 40,  168 => 37,  159 => 33,  157 => 32,  149 => 29,  145 => 28,  140 => 26,  136 => 25,  132 => 24,  128 => 23,  124 => 22,  121 => 21,  116 => 20,  100 => 6,  87 => 5,  64 => 3,  41 => 1,);
+        return array (  186 => 45,  184 => 44,  179 => 41,  170 => 37,  168 => 36,  162 => 34,  156 => 32,  153 => 31,  147 => 29,  145 => 28,  140 => 26,  136 => 25,  132 => 24,  128 => 23,  124 => 22,  121 => 21,  116 => 20,  100 => 6,  87 => 5,  64 => 3,  41 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -217,14 +232,14 @@ class __TwigTemplate_42654bc4f5955c6ec13c7a700a867835 extends Template
 
     <table class=\"table\">
         <thead>
-            <tr>
-                <th>Id</th>
-                <th>Temperature</th>
-                <th>Pressure</th>
-                <th>Humidity</th>
-                <th>Timestamp</th>
-                <th>actions</th>
-            </tr>
+        <tr>
+            <th>Id</th>
+            <th>Temperature</th>
+            <th>Pressure</th>
+            <th>Humidity</th>
+            <th>Timestamp</th>
+            <th>actions</th>
+        </tr>
         </thead>
         <tbody>
         {% for weather_measurement in weather_measurements %}
@@ -235,8 +250,12 @@ class __TwigTemplate_42654bc4f5955c6ec13c7a700a867835 extends Template
                 <td>{{ weather_measurement.humidity }}</td>
                 <td>{{ weather_measurement.timestamp ? weather_measurement.timestamp|date('Y-m-d H:i:s') : '' }}</td>
                 <td>
-                    <a href=\"{{ path('app_weather_measurement_show', {'id': weather_measurement.id}) }}\">show</a>
-                    <a href=\"{{ path('app_weather_measurement_edit', {'id': weather_measurement.id}) }}\">edit</a>
+                    {% if is_granted('ROLE_MEASUREMENT_SHOW') %}
+                        <a href=\"{{ path('app_weather_measurement_show', {'id': weather_measurement.id}) }}\">show</a>
+                    {% endif %}
+                    {% if is_granted('ROLE_MEASUREMENT_EDIT') %}
+                        <a href=\"{{ path('app_weather_measurement_edit', {'id': weather_measurement.id}) }}\">edit</a>
+                    {% endif %}
                 </td>
             </tr>
         {% else %}
@@ -247,7 +266,9 @@ class __TwigTemplate_42654bc4f5955c6ec13c7a700a867835 extends Template
         </tbody>
     </table>
 
-    <a href=\"{{ path('app_weather_measurement_new') }}\">Create new</a>
+    {% if is_granted('ROLE_MEASUREMENT_NEW') %}
+        <a href=\"{{ path('app_weather_measurement_new') }}\">Create new</a>
+    {% endif %}
 {% endblock %}
 ", "weather_measurement/index.html.twig", "D:\\2026\\ai2-labs\\pogodynka\\templates\\weather_measurement\\index.html.twig");
     }

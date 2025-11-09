@@ -58,25 +58,46 @@ class __TwigTemplate_0e1707a57575f4cb17aced7e3fa9b64c extends Template
     <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css\" rel=\"stylesheet\">
 </head>
 <body>
+    <style>
+    body {
+        background: url(\"https://placehold.co/100x100/FFFFFF/EFEFEF/png?text=53805\");
+    }
+    </style>
 
 <nav class=\"navbar navbar-expand-lg navbar-light bg-light mb-3\">
     <div class=\"container-fluid\">
         <a class=\"navbar-brand\" href=\"";
-        // line 12
+        // line 17
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_location_index");
         yield "\">Locations</a>
         <a class=\"navbar-brand\" href=\"";
-        // line 13
+        // line 18
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_weather_measurement_index");
         yield "\">Measurements</a>
-    </div>
+        ";
+        // line 19
+        if ((($tmp = $this->extensions['Symfony\Bridge\Twig\Extension\SecurityExtension']->isGranted("ROLE_USER")) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+            // line 20
+            yield "            <a class=\"navbar-brand\" href=\"";
+            yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_logout");
+            yield "\">Logout</a>
+        ";
+        } else {
+            // line 22
+            yield "            <a class=\"navbar-brand\" href=\"";
+            yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_login");
+            yield "\">Login</a>
+        ";
+        }
+        // line 24
+        yield "    </div>
 </nav>
 
 <div class=\"container\">
     ";
-        // line 18
+        // line 28
         yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
-        // line 19
+        // line 29
         yield "</div>
 
 <script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js\"></script>
@@ -115,7 +136,7 @@ class __TwigTemplate_0e1707a57575f4cb17aced7e3fa9b64c extends Template
         yield from [];
     }
 
-    // line 18
+    // line 28
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -158,7 +179,7 @@ class __TwigTemplate_0e1707a57575f4cb17aced7e3fa9b64c extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  119 => 18,  96 => 5,  80 => 19,  78 => 18,  70 => 13,  66 => 12,  56 => 5,  50 => 1,);
+        return array (  140 => 28,  117 => 5,  101 => 29,  99 => 28,  93 => 24,  87 => 22,  81 => 20,  79 => 19,  75 => 18,  71 => 17,  56 => 5,  50 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -171,11 +192,21 @@ class __TwigTemplate_0e1707a57575f4cb17aced7e3fa9b64c extends Template
     <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css\" rel=\"stylesheet\">
 </head>
 <body>
+    <style>
+    body {
+        background: url(\"https://placehold.co/100x100/FFFFFF/EFEFEF/png?text=53805\");
+    }
+    </style>
 
 <nav class=\"navbar navbar-expand-lg navbar-light bg-light mb-3\">
     <div class=\"container-fluid\">
         <a class=\"navbar-brand\" href=\"{{ path('app_location_index') }}\">Locations</a>
         <a class=\"navbar-brand\" href=\"{{ path('app_weather_measurement_index') }}\">Measurements</a>
+        {% if is_granted('ROLE_USER') %}
+            <a class=\"navbar-brand\" href=\"{{ path('app_logout') }}\">Logout</a>
+        {% else %}
+            <a class=\"navbar-brand\" href=\"{{ path('app_login') }}\">Login</a>
+        {% endif %}
     </div>
 </nav>
 

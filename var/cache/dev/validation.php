@@ -11,6 +11,8 @@ return [[
 'Traversable' => 4,
 'Countable' => 5,
 'ArrayAccess' => 6,
+'App.Entity.Location' => 7,
+'App.Entity.WeatherMeasurement' => 8,
 
 ], [
 
@@ -162,6 +164,365 @@ return [[
             ],
             'defaultGroup' => [
                 'ArrayAccess',
+            ],
+        ],
+    ],
+    $o[0],
+    []
+); } },
+7 => new class() implements \Symfony\Component\Cache\Traits\CachedValueInterface { public function getValue(): mixed { return \Symfony\Component\VarExporter\Internal\Hydrator::hydrate(
+    $o = [
+        (($f = &\Symfony\Component\VarExporter\Internal\Registry::$factories)['Symfony\\Component\\Validator\\Mapping\\ClassMetadata'] ?? \Symfony\Component\VarExporter\Internal\Registry::f('Symfony\\Component\\Validator\\Mapping\\ClassMetadata'))(),
+        ($f['Symfony\\Component\\Validator\\Mapping\\PropertyMetadata'] ?? \Symfony\Component\VarExporter\Internal\Registry::f('Symfony\\Component\\Validator\\Mapping\\PropertyMetadata'))(),
+        clone (($p = &\Symfony\Component\VarExporter\Internal\Registry::$prototypes)['Symfony\\Component\\Validator\\Constraints\\NotBlank'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Symfony\\Component\\Validator\\Constraints\\NotBlank')),
+        $f['Symfony\\Component\\Validator\\Mapping\\PropertyMetadata'](),
+        clone $p['Symfony\\Component\\Validator\\Constraints\\NotBlank'],
+        $f['Symfony\\Component\\Validator\\Mapping\\PropertyMetadata'](),
+        clone ($p['Symfony\\Component\\Validator\\Constraints\\Range'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Symfony\\Component\\Validator\\Constraints\\Range')),
+        $f['Symfony\\Component\\Validator\\Mapping\\PropertyMetadata'](),
+        clone $p['Symfony\\Component\\Validator\\Constraints\\Range'],
+    ],
+    null,
+    [
+        'stdClass' => [
+            'name' => [
+                'App\\Entity\\Location',
+                'city',
+                3 => 'country',
+                5 => 'latitude',
+                7 => 'longitude',
+            ],
+            'defaultGroup' => [
+                'Location',
+            ],
+            'members' => [
+                [
+                    'city' => [
+                        $o[1],
+                    ],
+                    'country' => [
+                        $o[3],
+                    ],
+                    'latitude' => [
+                        $o[5],
+                    ],
+                    'longitude' => [
+                        $o[7],
+                    ],
+                ],
+            ],
+            'properties' => [
+                [
+                    'city' => $o[1],
+                    'country' => $o[3],
+                    'latitude' => $o[5],
+                    'longitude' => $o[7],
+                ],
+            ],
+            'constraints' => [
+                1 => [
+                    $o[2],
+                ],
+                3 => [
+                    $o[4],
+                ],
+                5 => [
+                    $o[6],
+                ],
+                7 => [
+                    $o[8],
+                ],
+            ],
+            'constraintsByGroup' => [
+                1 => [
+                    'create' => [
+                        $o[2],
+                    ],
+                    'edit' => [
+                        $o[2],
+                    ],
+                ],
+                3 => [
+                    'create' => [
+                        $o[4],
+                    ],
+                    'edit' => [
+                        $o[4],
+                    ],
+                ],
+                5 => [
+                    'create' => [
+                        $o[6],
+                    ],
+                    'edit' => [
+                        $o[6],
+                    ],
+                ],
+                7 => [
+                    'create' => [
+                        $o[8],
+                    ],
+                    'edit' => [
+                        $o[8],
+                    ],
+                ],
+            ],
+            'class' => [
+                1 => 'App\\Entity\\Location',
+                3 => 'App\\Entity\\Location',
+                5 => 'App\\Entity\\Location',
+                7 => 'App\\Entity\\Location',
+            ],
+            'property' => [
+                1 => 'city',
+                3 => 'country',
+                5 => 'latitude',
+                7 => 'longitude',
+            ],
+            'payload' => [
+                2 => null,
+                4 => null,
+                6 => null,
+                8 => null,
+            ],
+            'groups' => [
+                2 => [
+                    'create',
+                    'edit',
+                ],
+                4 => [
+                    'create',
+                    'edit',
+                ],
+                6 => [
+                    'create',
+                    'edit',
+                ],
+                8 => [
+                    'create',
+                    'edit',
+                ],
+            ],
+            'message' => [
+                2 => 'City cannot be empty',
+                4 => 'Select country',
+            ],
+            'notInRangeMessage' => [
+                6 => 'Latitude must be between -90 and 90',
+                8 => 'Longitude must be between -180 and 180',
+            ],
+            'min' => [
+                6 => -90,
+                8 => -180,
+            ],
+            'max' => [
+                6 => 90,
+                8 => 180,
+            ],
+        ],
+    ],
+    $o[0],
+    []
+); } },
+8 => new class() implements \Symfony\Component\Cache\Traits\CachedValueInterface { public function getValue(): mixed { return \Symfony\Component\VarExporter\Internal\Hydrator::hydrate(
+    $o = [
+        (($f = &\Symfony\Component\VarExporter\Internal\Registry::$factories)['Symfony\\Component\\Validator\\Mapping\\ClassMetadata'] ?? \Symfony\Component\VarExporter\Internal\Registry::f('Symfony\\Component\\Validator\\Mapping\\ClassMetadata'))(),
+        ($f['Symfony\\Component\\Validator\\Mapping\\PropertyMetadata'] ?? \Symfony\Component\VarExporter\Internal\Registry::f('Symfony\\Component\\Validator\\Mapping\\PropertyMetadata'))(),
+        clone (($p = &\Symfony\Component\VarExporter\Internal\Registry::$prototypes)['Symfony\\Component\\Validator\\Constraints\\NotBlank'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Symfony\\Component\\Validator\\Constraints\\NotBlank')),
+        clone ($p['Symfony\\Component\\Validator\\Constraints\\Range'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Symfony\\Component\\Validator\\Constraints\\Range')),
+        $f['Symfony\\Component\\Validator\\Mapping\\PropertyMetadata'](),
+        clone $p['Symfony\\Component\\Validator\\Constraints\\NotBlank'],
+        clone $p['Symfony\\Component\\Validator\\Constraints\\Range'],
+        $f['Symfony\\Component\\Validator\\Mapping\\PropertyMetadata'](),
+        clone $p['Symfony\\Component\\Validator\\Constraints\\NotBlank'],
+        clone $p['Symfony\\Component\\Validator\\Constraints\\Range'],
+        $f['Symfony\\Component\\Validator\\Mapping\\PropertyMetadata'](),
+        clone $p['Symfony\\Component\\Validator\\Constraints\\NotBlank'],
+        $f['Symfony\\Component\\Validator\\Mapping\\PropertyMetadata'](),
+        clone $p['Symfony\\Component\\Validator\\Constraints\\NotBlank'],
+    ],
+    null,
+    [
+        'stdClass' => [
+            'name' => [
+                'App\\Entity\\WeatherMeasurement',
+                'temperature',
+                4 => 'pressure',
+                7 => 'humidity',
+                10 => 'timestamp',
+                12 => 'station',
+            ],
+            'defaultGroup' => [
+                'WeatherMeasurement',
+            ],
+            'members' => [
+                [
+                    'temperature' => [
+                        $o[1],
+                    ],
+                    'pressure' => [
+                        $o[4],
+                    ],
+                    'humidity' => [
+                        $o[7],
+                    ],
+                    'timestamp' => [
+                        $o[10],
+                    ],
+                    'station' => [
+                        $o[12],
+                    ],
+                ],
+            ],
+            'properties' => [
+                [
+                    'temperature' => $o[1],
+                    'pressure' => $o[4],
+                    'humidity' => $o[7],
+                    'timestamp' => $o[10],
+                    'station' => $o[12],
+                ],
+            ],
+            'constraints' => [
+                1 => [
+                    $o[2],
+                    $o[3],
+                ],
+                4 => [
+                    $o[5],
+                    $o[6],
+                ],
+                7 => [
+                    $o[8],
+                    $o[9],
+                ],
+                10 => [
+                    $o[11],
+                ],
+                12 => [
+                    $o[13],
+                ],
+            ],
+            'constraintsByGroup' => [
+                1 => [
+                    'create' => [
+                        $o[2],
+                        $o[3],
+                    ],
+                    'edit' => [
+                        $o[2],
+                        $o[3],
+                    ],
+                ],
+                4 => [
+                    'create' => [
+                        $o[5],
+                        $o[6],
+                    ],
+                    'edit' => [
+                        $o[5],
+                        $o[6],
+                    ],
+                ],
+                7 => [
+                    'create' => [
+                        $o[8],
+                        $o[9],
+                    ],
+                    'edit' => [
+                        $o[8],
+                        $o[9],
+                    ],
+                ],
+                10 => [
+                    'create' => [
+                        $o[11],
+                    ],
+                    'edit' => [
+                        $o[11],
+                    ],
+                ],
+                12 => [
+                    'create' => [
+                        $o[13],
+                    ],
+                    'edit' => [
+                        $o[13],
+                    ],
+                ],
+            ],
+            'class' => [
+                1 => 'App\\Entity\\WeatherMeasurement',
+                4 => 'App\\Entity\\WeatherMeasurement',
+                7 => 'App\\Entity\\WeatherMeasurement',
+                10 => 'App\\Entity\\WeatherMeasurement',
+                12 => 'App\\Entity\\WeatherMeasurement',
+            ],
+            'property' => [
+                1 => 'temperature',
+                4 => 'pressure',
+                7 => 'humidity',
+                10 => 'timestamp',
+                12 => 'station',
+            ],
+            'payload' => [
+                2 => null,
+                null,
+                5 => null,
+                null,
+                8 => null,
+                null,
+                11 => null,
+                13 => null,
+            ],
+            'groups' => [
+                2 => [
+                    'create',
+                    'edit',
+                ],
+                [
+                    'create',
+                    'edit',
+                ],
+                5 => [
+                    'create',
+                    'edit',
+                ],
+                [
+                    'create',
+                    'edit',
+                ],
+                8 => [
+                    'create',
+                    'edit',
+                ],
+                [
+                    'create',
+                    'edit',
+                ],
+                11 => [
+                    'create',
+                    'edit',
+                ],
+                13 => [
+                    'create',
+                    'edit',
+                ],
+            ],
+            'notInRangeMessage' => [
+                3 => 'Temperature must be between -50 and 60',
+                6 => 'Pressure must be between 800 and 1100 hPa',
+                9 => 'Humidity must be between 0 and 100 percent',
+            ],
+            'min' => [
+                3 => -50,
+                6 => 800,
+                9 => 0,
+            ],
+            'max' => [
+                3 => 60,
+                6 => 1100,
+                9 => 100,
             ],
         ],
     ],

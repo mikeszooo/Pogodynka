@@ -10,10 +10,12 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/weather/measurement')]
 final class WeatherMeasurementController extends AbstractController
 {
+    #[IsGranted('ROLE_WEATHER_MEASUREMENT_INDEX')]
     #[Route(name: 'app_weather_measurement_index', methods: ['GET'])]
     public function index(WeatherMeasurementRepository $weatherMeasurementRepository): Response
     {
@@ -22,11 +24,11 @@ final class WeatherMeasurementController extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_WEATHER_MEASUREMENT_NEW')]
     #[Route('/new', name: 'app_weather_measurement_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $weatherMeasurement = new WeatherMeasurement();
-
 
         $form = $this->createForm(WeatherMeasurementType::class, $weatherMeasurement, [
             'validation_groups' => ['create'],
@@ -48,6 +50,7 @@ final class WeatherMeasurementController extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_WEATHER_MEASUREMENT_SHOW')]
     #[Route('/{id}', name: 'app_weather_measurement_show', methods: ['GET'])]
     public function show(WeatherMeasurement $weatherMeasurement): Response
     {
@@ -56,10 +59,10 @@ final class WeatherMeasurementController extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_WEATHER_MEASUREMENT_EDIT')]
     #[Route('/{id}/edit', name: 'app_weather_measurement_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, WeatherMeasurement $weatherMeasurement, EntityManagerInterface $entityManager): Response
     {
-
         $form = $this->createForm(WeatherMeasurementType::class, $weatherMeasurement, [
             'validation_groups' => ['edit'],
         ]);
@@ -79,6 +82,7 @@ final class WeatherMeasurementController extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_WEATHER_MEASUREMENT_DELETE')]
     #[Route('/{id}', name: 'app_weather_measurement_delete', methods: ['POST'])]
     public function delete(Request $request, WeatherMeasurement $weatherMeasurement, EntityManagerInterface $entityManager): Response
     {
