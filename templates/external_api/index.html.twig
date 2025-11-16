@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+    <h1>Open-Meteo</h1>
+
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">Check</button>
+    {{ form_end(form) }}
+
+    {% if result %}
+        <h3>Forecast:</h3>
+        <pre>{{ result|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>
+    {% endif %}
+
+{% endblock %}
